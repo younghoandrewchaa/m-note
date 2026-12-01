@@ -64,14 +64,6 @@ Set `APPLE_KEYCHAIN_PROFILE` to use your stored `notarytool` profile. The defaul
 
 The release command verifies the app signature, notarization staple, and Gatekeeper assessment, then creates `out/make/M.Note-darwin-arm64-<version>.zip` and `update-darwin-arm64.json`. Spaces are replaced with dots in the ZIP filename and its update URL; the bundle remains `M Note.app`. It tags `v<version>`, uploads both files to a draft GitHub release, and publishes it as the latest release. Only the nested architecture feed is published. Electron fuses use their defaults. Run `npm run package` for a local unsigned bundle, or `npm run package -- --sign` to sign and notarize it.
 
-### Build DMG (local only)
-
-```bash
-npm run build:dmg
-```
-
-Builds the macOS DMG without publishing. Useful for local testing.
-
 ## License
 
 [MIT](LICENSE)

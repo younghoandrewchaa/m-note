@@ -11,7 +11,6 @@
     "package": "npm run build && electron-mac-release package",
     "lint": "eslint --ext .ts,.tsx .",
     "icon": "sh scripts/generate-icon.sh",
-    "build:dmg": "sh scripts/build-dmg.sh",
     "patch": "npm version patch",
     "release": "electron-mac-release release",
     "test": "vitest run"

@@ -13,7 +13,6 @@ M Note is a macOS desktop markdown editor built with Electron, React, and Tiptap
 - `npm test -w @younghoandrewchaa/yeditor` — run only the editor package's tests
 - `npx vitest run src/__tests__/foo.test.ts` — run a single test
 - `npm run lint` — ESLint
-- `npm run build:dmg` — build macOS DMG (calls `scripts/build-dmg.sh`)
 - `npm run release` — full release pipeline: version bump, commit, tag, build DMG, push, GitHub release via `gh`
 
 ## Rules
