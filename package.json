@@ -84,6 +84,7 @@
       }
     },
     "preRelease": [
+      "security unlock-keychain \"$HOME/Library/Keychains/login.keychain-db\"",
       "npm test",
       "test -f resources/icon.icns || npm run icon",
       "npm run build"
