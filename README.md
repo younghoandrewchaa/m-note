@@ -62,6 +62,8 @@ Releases run locally on an Apple Silicon Mac with Node.js 22 or newer, authentic
 
 Set `APPLE_KEYCHAIN_PROFILE` to use your stored `notarytool` profile. The default is `app-signing-profile`. If `APPLE_ID` is set, set `APPLE_TEAM_ID` and either `APPLE_APP_SPECIFIC_PASSWORD` or `APPLE_ID_PASSWORD` in the same environment. Set `APPLE_SIGN_IDENTITY` if you need to select a particular Developer ID certificate.
 
+After building, the release command unlocks the login keychain before signing. When running over SSH, enter your keychain password at the prompt; there is no separate unlock command to run.
+
 The release command verifies the app signature, notarization staple, and Gatekeeper assessment, then creates `out/make/M.Note-darwin-arm64-<version>.zip` and `update-darwin-arm64.json`. Spaces are replaced with dots in the ZIP filename and its update URL; the bundle remains `M Note.app`. It tags `v<version>`, uploads both files to a draft GitHub release, and publishes it as the latest release. Only the nested architecture feed is published. Electron fuses use their defaults. Run `npm run package` for a local unsigned bundle, or `npm run package -- --sign` to sign and notarize it.
 
 ## License
