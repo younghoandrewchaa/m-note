@@ -80,3 +80,24 @@ it.each([".tiptap-tooltip", ".tiptap-popover", ".tiptap-dropdown-menu-content"])
     expect(fonts).toContain("var(--tt-font-body)")
   },
 )
+
+it("hides code block <pre> via CSS when collapsed and styles the collapsed bar", () => {
+  const file = path.join(src, "components/tiptap-node/code-block-node/code-block-node.scss")
+  const rules = new Map<string, Record<string, string>>()
+  postcss.parse(sass.compile(file).css).walkRules((rule) => {
+    const declarations: Record<string, string> = {}
+    rule.each((node) => {
+      if (node.type === "decl") declarations[node.prop] = node.value
+    })
+    rules.set(rule.selector, declarations)
+  })
+  expect(rules.get(".tiptap.ProseMirror .code-block.code-block--collapsed pre")).toMatchObject({
+    display: "none",
+  })
+  expect(rules.get(".tiptap.ProseMirror .code-block .code-block-fold-btn")).toMatchObject({
+    position: "absolute",
+    top: "0.5rem",
+    left: "0.5rem",
+  })
+  expect(rules.has(".tiptap.ProseMirror .code-block .code-block-collapsed-bar")).toBe(true)
+})
