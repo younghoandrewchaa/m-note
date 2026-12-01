@@ -50,7 +50,7 @@ The reusable React editor lives in the [`packages/yeditor`](packages/yeditor/REA
 
 ### Release
 
-Bump the version first if needed (`npm run patch` increments the patch version in `package.json` / `package-lock.json`), then run:
+Bump the version first if needed (`npm run patch` increments the patch version in `package.json` / `package-lock.json`), commit your changes, then run:
 
 ```bash
 npm run release
@@ -58,11 +58,11 @@ npm run release
 npm run release -- "What's new in this release"
 ```
 
-Releases run locally on macOS with Node.js 22 or newer. The job runs the tests and production build, then uses `electron-mac-release` to package, sign, and notarize the app. Its packaging options live in the `macRelease` block of `package.json`.
+Releases run locally on an Apple Silicon Mac with Node.js 22 or newer, authenticated GitHub CLI (`gh`), and a clean working tree. The `electron-mac-release release` command runs the tests and production build, then packages, signs, and notarizes the app. Its packaging options live in the `macRelease` block of `package.json`.
 
 Set `APPLE_KEYCHAIN_PROFILE` to use your stored `notarytool` profile. The default is `app-signing-profile`. If `APPLE_ID` is set, set `APPLE_TEAM_ID` and either `APPLE_APP_SPECIFIC_PASSWORD` or `APPLE_ID_PASSWORD` in the same environment. Set `APPLE_SIGN_IDENTITY` if you need to select a particular Developer ID certificate.
 
-The release job verifies the signed ZIP and creates a nested update feed with top-level download metadata for older M Note versions. It uploads the ZIP and feeds to a draft GitHub release, verifies the uploaded files, and publishes the release. Run `npm run package` to build an ad hoc signed bundle for local testing.
+The release command verifies the app signature, notarization staple, and Gatekeeper assessment, then creates `out/make/M.Note-darwin-arm64-<version>.zip` and `update-darwin-arm64.json`. Spaces are replaced with dots in the ZIP filename and its update URL; the bundle remains `M Note.app`. It tags `v<version>`, uploads both files to a draft GitHub release, and publishes it as the latest release. Only the nested architecture feed is published. Electron fuses use their defaults. Run `npm run package` for a local unsigned bundle, or `npm run package -- --sign` to sign and notarize it.
 
 ### Build DMG (local only)
 

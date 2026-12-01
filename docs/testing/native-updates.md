@@ -4,7 +4,7 @@ The app checks once at process startup. The toolbar and Retry action use the sam
 
 ## Automated verification
 
-Run `npm test`, `npm run lint`, `npx tsc --noEmit`, and `bash -n scripts/release.sh`. Tests cover retry, concurrent checks, stale state, architecture selection, no download links, launch triggers, save acknowledgements and release metadata.
+Run `npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run package`. Tests cover retry, concurrent checks, stale state, architecture selection, no download links, launch triggers, save acknowledgements and release metadata.
 
 ## Packaged acceptance gate — not yet performed
 
@@ -18,4 +18,4 @@ Unit tests do not prove native replacement or relaunch. Before shipping:
 6. Record versions, architecture, bundle ID, signing team, feed URLs, app location, logs and observed relaunch. Validate every architecture claimed as supported.
 7. Check compatibility from the currently shipped client. If its updater cannot install the fixed client, document a one-time out-of-app upgrade; never add a manual download action back to the app.
 
-Production publication is separate from this implementation. `scripts/release.sh` builds and verifies the ZIP's version, architecture, signature, established signing team (`G569HDEERH`), bundle ID (`com.electron.m-note`) and notarization assessment, stages a draft, downloads and validates uploaded metadata and payload, then publishes. An existing public version is never overwritten.
+Production publication is separate from verification. `npm run release -- "Release notes"` uses `electron-mac-release` to run the configured checks and build, package with bundle ID `com.electron.m-note`, sign and notarize the app, verify its signature, staple and Gatekeeper assessment, then upload the ZIP and nested architecture feed to a draft before publishing. Keep the existing signing team (`G569HDEERH`) for updates to installed copies. The shared command requires a clean working tree and refuses to overwrite an existing public version. It does not perform the former custom ZIP-content, signing-team, or upload-download checks. Legacy feeds are no longer generated; Electron fuses use their defaults.

@@ -6,8 +6,6 @@ import { MakerDeb } from '@electron-forge/maker-deb'
 import { MakerRpm } from '@electron-forge/maker-rpm'
 import { PublisherGitHub } from '@electron-forge/publisher-github'
 import { VitePlugin } from '@electron-forge/plugin-vite'
-import { FusesPlugin } from '@electron-forge/plugin-fuses'
-import { electronFuses } from './scripts/electron-fuses.mjs'
 import packageJson from './package.json'
 
 const config: ForgeConfig = {
@@ -74,9 +72,6 @@ const config: ForgeConfig = {
         },
       ],
     }),
-    // Fuses are used to enable/disable various Electron functionality
-    // at package time, before code signing the application
-    new FusesPlugin(electronFuses),
   ],
 }
 
