@@ -41,7 +41,7 @@
     "@typescript-eslint/eslint-plugin": "^5.62.0",
     "@typescript-eslint/parser": "^5.62.0",
     "@vitejs/plugin-react": "^4.7.0",
-    "electron": "42.11.16",
+    "electron": "45.6.1",
     "electron-mac-release": "1.0.3",
     "encoding": "^0.1.14",
     "eslint": "^8.57.1",
